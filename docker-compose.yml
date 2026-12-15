@@ -1,0 +1,19 @@
+services:
+  fauna:
+    image: fauna/faunadb:latest
+    container_name: fauna
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+      - "8084:8084"
+    volumes:
+      - fauna_data:/var/lib/faunadb
+      - fauna_logs:/var/log/faunadb
+
+volumes:
+  fauna_data:
+    name: fauna_data
+    external: true
+
+  fauna_logs:
+    name: fauna_logs

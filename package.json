@@ -8,6 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "@stripe/stripe-js": "^10.5.0",
+    "axios": "^1.22.0",
     "fauna": "^2.5.0",
     "next": "16.5.1",
     "next-auth": "^4.24.15",
