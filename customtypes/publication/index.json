@@ -1,0 +1,31 @@
+{
+  "format": "custom",
+  "id": "publication",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "title": {
+        "config": {
+          "label": "Title",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
+      },
+      "content": {
+        "config": {
+          "label": "Content",
+          "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item,preformatted,image"
+        },
+        "type": "StructuredText"
+      }
+    }
+  },
+  "label": "Publication",
+  "repeatable": true,
+  "status": true
+}
