@@ -1,12 +1,18 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { stripe } from "../../services/stripe";
 import { getSession } from "next-auth/react";
-import { fauna } from '../../services/fauna';
-import { fql } from 'fauna';
+import { fauna } from "../../services/fauna";
+import { fql } from "fauna";
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   if (req.method === "POST") {
     const session = await getSession({ req });
+
+    if (!session?.user?.email) {
+      return res.status(401).json({
+        error: "Unauthorized",
+      });
+    }
 
     const { data: user } = await fauna.query(
       fql`
@@ -33,7 +39,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
       customerId = stripeCustomer.id;
     }
-
 
     const stripeCheckoutSession = await stripe.checkout.sessions.create({
       customer: customerId,
