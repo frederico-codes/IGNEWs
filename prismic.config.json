@@ -1,0 +1,9 @@
+{
+  "repositoryName": "ignews-frederico",
+  "routes": [
+    {
+      "type": "page",
+      "path": "/:uid"
+    }
+  ]
+}

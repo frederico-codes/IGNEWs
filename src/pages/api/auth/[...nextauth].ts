@@ -1,11 +1,9 @@
-import NextAuth, { type NextAuthOptions } from "next-auth"
-import GithubProvider from "next-auth/providers/github"
+import NextAuth, { type NextAuthOptions } from "next-auth";
+import GithubProvider from "next-auth/providers/github";
 import { fauna } from "@/src/services/fauna";
-import { signIn } from "next-auth/react";
 import { fql } from "fauna";
 
-export const authOptions: NextAuthOptions = {
-  // Configure one or more authentication providers
+export const authOptions: NextAuthOptions = {  
   providers: [
     GithubProvider({
       clientId: process.env.GITHUB_CLIENT_ID as string,
@@ -19,6 +17,35 @@ export const authOptions: NextAuthOptions = {
     // ...add more providers here
   ],
   callbacks: {
+    async session({ session }) {
+      const email = session.user?.email;
+
+      session.activeSubscription = false;
+
+      if (!email) {
+        return session;
+      }
+
+      const userActiveSubscription = await fauna.query(
+        fql`
+      let user = users.user_by_email(
+        ${email.toLowerCase()}
+      ).first()
+
+      if (user == null) {
+        null
+      } else {
+        subscriptions.subscription_by_user_ref(user.id.toString())
+          .where(subscription => subscription.status == "active")
+          .first()
+      }
+    `,
+      );
+
+      session.activeSubscription = userActiveSubscription.data != null;
+
+      return session;
+    },
     async signIn({ user, account, profile }) {
       const { email } = user;
 
@@ -43,4 +70,4 @@ export const authOptions: NextAuthOptions = {
   },
 };
 
-export default NextAuth(authOptions)
+export default NextAuth(authOptions);

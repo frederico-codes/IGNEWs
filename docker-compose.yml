@@ -10,6 +10,22 @@ services:
       - fauna_data:/var/lib/faunadb
       - fauna_logs:/var/log/faunadb
 
+  ignews:
+    build: .
+    container_name: ignews
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      FAUNADB_ENDPOINT: http://fauna:8443
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - fauna
+
 volumes:
   fauna_data:
     name: fauna_data
